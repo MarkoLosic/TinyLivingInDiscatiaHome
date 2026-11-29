@@ -2,8 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link, data } from "react-router";
 import type { Route } from "./+types/post";
 import { getPost } from "~/lib/posts";
-import { seo, absoluteUrl } from "~/lib/seo";
-import { getOgImage } from "~/lib/photos";
+import { seo, absoluteUrl, resolveOgImageUrl } from "~/lib/seo";
 import { site } from "~/content/site";
 import { formatDate, readingTime } from "~/lib/format";
 import { track } from "~/lib/analytics";
@@ -20,12 +19,17 @@ export async function loader({ params }: Route.LoaderArgs) {
 export const meta: Route.MetaFunction = ({ data }) => {
   if (!data) return [{ title: `Zapis nije pronađen · ${site.name}` }];
   const { post } = data;
+  const postUrl = absoluteUrl(`/blog/${post.slug}`);
+  const modifiedDate = post.updated ?? post.date;
   return seo({
     title: post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
     image: post.cover,
+    imageAlt: post.coverAlt,
     type: "article",
+    publishedTime: post.date,
+    modifiedTime: modifiedDate,
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -33,12 +37,23 @@ export const meta: Route.MetaFunction = ({ data }) => {
         headline: post.title,
         description: post.excerpt,
         datePublished: post.date,
+        dateModified: modifiedDate,
         inLanguage: "sr-Latn",
-        image: absoluteUrl(getOgImage(post.cover)),
-        url: absoluteUrl(`/blog/${post.slug}`),
+        image: resolveOgImageUrl(post.cover),
+        url: postUrl,
+        mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
         author: { "@type": "Person", name: site.author },
         publisher: { "@type": "Organization", name: site.name },
         articleSection: post.categoryLabel,
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Početna", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Zapisi", item: absoluteUrl("/blog") },
+          { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
+        ],
       },
     ],
   });

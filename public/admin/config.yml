@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: MarkoLosic/TinyLivingInDiscatiaHome
+  branch: main
+  auth_endpoint: api/auth
+
+site_url: https://discatia.ba
+display_url: https://discatia.ba
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+slug:
+  encoding: "ascii"
+  clean_accents: true
+
+collections:
+  - name: "posts"
+    label: "Zapisi (Blog)"
+    label_singular: "Zapis"
+    folder: "content/posts"
+    create: true
+    delete: true
+    extension: "md"
+    format: "yaml-frontmatter"
+    slug: "{{slug}}"
+    summary: "{{title}} ({{date}})"
+    sortable_fields: ["date", "title"]
+    fields:
+      - label: "Naslov"
+        name: "title"
+        widget: "string"
+        hint: "Idealno 40–60 karaktera zbog Google prikaza."
+      - label: "Datum objave"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+      - label: "Datum posljednje izmjene (opciono)"
+        name: "updated"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        required: false
+      - label: "Kategorija"
+        name: "category"
+        widget: "select"
+        default: "tiny-zivot"
+        options:
+          - { label: "Tiny život", value: "tiny-zivot" }
+          - { label: "Kuća", value: "kuca" }
+          - { label: "Okolina", value: "okolina" }
+          - { label: "Godišnja doba", value: "godisnja-doba" }
+          - { label: "Održivost", value: "odrzivost" }
+      - label: "Naslovna fotografija"
+        name: "cover"
+        widget: "image"
+        hint: "Uploaduj fotografiju (preporučeno horizontalna, min. 1200px širine)."
+      - label: "Opis naslovne fotografije (alt tekst za SEO)"
+        name: "coverAlt"
+        widget: "string"
+        required: false
+        hint: "Kratak opis onoga što se vidi na fotografiji."
+      - label: "Kratak izvod (za listu i Google opis)"
+        name: "excerpt"
+        widget: "text"
+        hint: "Jedna do dvije rečenice (idealno 120–160 karaktera)."
+      - label: "Nacrt (Draft)"
+        name: "draft"
+        widget: "boolean"
+        default: false
+        required: false
+        hint: "Uključi ako želiš da sačuvaš tekst bez objavljivanja na sajtu."
+      - label: "Tekst zapisa"
+        name: "body"
+        widget: "markdown"

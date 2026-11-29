@@ -1,22 +1,22 @@
 import { Marked } from "marked";
 import { parse as parseYaml } from "yaml";
 import { categories, type CategoryId } from "~/content/site";
-import type { PhotoName } from "~/content/photos";
 import { isPhotoName, pictureHtml, getAlt } from "./photos";
 
 export type PostMeta = {
   slug: string;
   title: string;
   date: string;
+  updated?: string;
   excerpt: string;
-  cover: PhotoName;
+  cover: string;
   coverAlt: string;
   category: CategoryId;
   categoryLabel: string;
   readingMinutes: number;
 };
 
-export type Post = PostMeta & { html: string };
+export type Post = PostMeta & { html: string; draft?: boolean };
 
 const files = import.meta.glob<string>("../../content/posts/*.md", {
   eager: true,
@@ -27,20 +27,35 @@ const files = import.meta.glob<string>("../../content/posts/*.md", {
 const BODY_SIZES = "(min-width: 760px) 720px, 100vw";
 const WIDE_SIZES = "(min-width: 1100px) 1040px, 100vw";
 
-// `![alt](photo:name "caption")` renders a responsive <figure>.
+function escapeAttr(s: string) {
+  return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+
+function escapeHtml(s: string) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// Supports both `![alt](photo:name "caption")` and uploaded images `![alt](/uploads/file.jpg "caption")`.
 // Prefix the caption with "wide:" to let the figure break out of the text column.
 const marked = new Marked({
   renderer: {
     image({ href, title, text }) {
-      const name = href.replace(/^photo:/, "");
-      if (!href.startsWith("photo:") || !isPhotoName(name)) {
-        throw new Error(`Unknown photo "${href}" in a post. Use photo:<name> from app/content/photos.ts.`);
-      }
       const wide = title?.startsWith("wide:") ?? false;
       const caption = (title ?? "").replace(/^wide:\s*/, "");
-      const alt = text || getAlt(name);
-      return `<figure class="figure${wide ? " figure--wide" : ""}">${pictureHtml(name, alt, wide ? WIDE_SIZES : BODY_SIZES)}${
-        caption ? `<figcaption>${caption}</figcaption>` : ""
+
+      if (href.startsWith("photo:")) {
+        const name = href.replace(/^photo:/, "");
+        if (!isPhotoName(name)) {
+          throw new Error(`Unknown photo "${href}" in a post. Use photo:<name> from app/content/photos.ts.`);
+        }
+        const alt = text || getAlt(name);
+        return `<figure class="figure${wide ? " figure--wide" : ""}">${pictureHtml(name, alt, wide ? WIDE_SIZES : BODY_SIZES)}${
+          caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ""
+        }</figure>`;
+      }
+
+      return `<figure class="figure${wide ? " figure--wide" : ""}"><picture><img src="${escapeAttr(href)}" alt="${escapeAttr(text)}" loading="lazy" decoding="async"></picture>${
+        caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ""
       }</figure>`;
     },
     paragraph({ tokens }) {
@@ -51,6 +66,11 @@ const marked = new Marked({
   },
 });
 
+function formatIsoDate(value: unknown): string {
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  return String(value).slice(0, 10);
+}
+
 function parseFile(path: string, raw: string): Post {
   const slug = path.split("/").pop()!.replace(/\.md$/, "");
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
@@ -60,29 +80,36 @@ function parseFile(path: string, raw: string): Post {
 
   const category = String(data.category) as CategoryId;
   if (!(category in categories)) throw new Error(`Post ${slug}: unknown category "${category}".`);
-  const cover = String(data.cover);
-  if (!isPhotoName(cover)) throw new Error(`Post ${slug}: unknown cover photo "${cover}".`);
+  const cover = String(data.cover ?? "kuca-naslovna");
+  const isKnown = isPhotoName(cover);
+  const isExternalOrUpload = cover.startsWith("/") || cover.startsWith("http://") || cover.startsWith("https://");
+  if (!isKnown && !isExternalOrUpload) {
+    throw new Error(`Post ${slug}: unknown cover photo "${cover}". Use a photo name or an uploaded path like /uploads/...`);
+  }
 
   const words = body.split(/\s+/).filter(Boolean).length;
   return {
     slug,
     title: String(data.title),
-    date: data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date),
+    date: formatIsoDate(data.date),
+    updated: data.updated ? formatIsoDate(data.updated) : undefined,
     excerpt: String(data.excerpt),
     cover,
-    coverAlt: data.coverAlt ? String(data.coverAlt) : getAlt(cover),
+    coverAlt: data.coverAlt ? String(data.coverAlt) : isKnown ? getAlt(cover) : String(data.title),
     category,
     categoryLabel: categories[category],
     readingMinutes: Math.max(1, Math.ceil(words / 180)),
     html: marked.parse(body, { async: false }),
+    draft: data.draft === true,
   };
 }
 
 const posts: Post[] = Object.entries(files)
   .map(([path, raw]) => parseFile(path, raw))
+  .filter((post) => !post.draft)
   .sort((a, b) => b.date.localeCompare(a.date));
 
-function toMeta({ html: _html, ...meta }: Post): PostMeta {
+function toMeta({ html: _html, draft: _draft, ...meta }: Post): PostMeta {
   return meta;
 }
 

@@ -17,16 +17,22 @@ for (const file of await fs.readdir(postDir)) {
   if (!file.endsWith(".md")) continue;
   const raw = await fs.readFile(path.join(postDir, file), "utf8");
   const fm = parseYaml(raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)[1]);
-  const date = fm.date instanceof Date ? fm.date.toISOString().slice(0, 10) : String(fm.date);
-  posts.push({ slug: file.replace(/\.md$/, ""), title: fm.title, excerpt: fm.excerpt, date });
+  if (fm.draft === true) continue;
+  const date = fm.date instanceof Date ? fm.date.toISOString().slice(0, 10) : String(fm.date).slice(0, 10);
+  const updated = fm.updated
+    ? fm.updated instanceof Date
+      ? fm.updated.toISOString().slice(0, 10)
+      : String(fm.updated).slice(0, 10)
+    : date;
+  posts.push({ slug: file.replace(/\.md$/, ""), title: fm.title, excerpt: fm.excerpt, date, updated });
 }
 posts.sort((a, b) => b.date.localeCompare(a.date));
 
 const pages = ["/", "/blog", "/nasa-kuca", "/okolina", "/strucnjaci", "/galerija", "/o-meni", "/kontakt"];
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
-  ...pages.map((p) => ({ loc: SITE_URL + (p === "/" ? "/" : p), lastmod: p === "/" || p === "/blog" ? posts[0]?.date ?? today : today })),
-  ...posts.map((p) => ({ loc: `${SITE_URL}/blog/${p.slug}`, lastmod: p.date })),
+  ...pages.map((p) => ({ loc: SITE_URL + (p === "/" ? "/" : p), lastmod: p === "/" || p === "/blog" ? posts[0]?.updated ?? today : today })),
+  ...posts.map((p) => ({ loc: `${SITE_URL}/blog/${p.slug}`, lastmod: p.updated })),
 ];
 
 await fs.writeFile(
@@ -62,7 +68,10 @@ ${posts
 `,
 );
 
-await fs.writeFile(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+await fs.writeFile(
+  path.join(OUT, "robots.txt"),
+  `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+);
 
 // The SPA fallback renders the catch-all route, which shows the "not found" page.
 const fallback = path.join(OUT, "__spa-fallback.html");

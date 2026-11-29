@@ -5,7 +5,7 @@ export const site = {
     "Blog o životu u tiny kući nadomak Banja Luke: godišnja doba, navike, kuća i priroda oko nje.",
   // While true, every page shows a "sample content" notice and is marked noindex.
   // Set to false once your own photos, posts and house details are in place.
-  placeholderContent: true,
+  placeholderContent: false,
   // Production URL without a trailing slash. Used for canonical links, Open Graph, sitemap and RSS.
   url: "https://discatia.ba",
   author: "Discatia",
