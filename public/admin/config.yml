@@ -4,13 +4,22 @@ backend:
   name: github
   repo: MarkoLosic/TinyLivingInDiscatiaHome
   branch: main
+  base_url: https://tiny-living-in-discatia-home.vercel.app
   auth_endpoint: api/auth
 
-site_url: https://discatia.ba
-display_url: https://discatia.ba
+site_url: https://tiny-living-in-discatia-home.vercel.app
+display_url: https://tiny-living-in-discatia-home.vercel.app
 
 media_folder: "public/uploads"
 public_folder: "/uploads"
+
+media:
+  transformations:
+    raster_image:
+      format: webp
+      quality: 82
+      width: 1600
+      height: 1600
 
 slug:
   encoding: "ascii"

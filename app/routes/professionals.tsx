@@ -7,13 +7,16 @@ import { Icon } from "~/components/Icon";
 import { Dimension } from "~/components/Dimension";
 import { plural } from "~/lib/format";
 
-export const meta: Route.MetaFunction = () =>
-  seo({
+export const meta: Route.MetaFunction = () => [
+  ...seo({
     title: "Stručnjaci",
     description:
       "Projektanti, majstori i firme u okolini Banja Luke koji rade male kuće: gradnja, stolarija, solar, voda, grijanje i prevoz.",
     path: "/strucnjaci",
-  });
+  }),
+  // Ukloni noindex kad se primjeri u app/content/professionals.ts zamijene stvarnim kontaktima.
+  { name: "robots", content: "noindex" },
+];
 
 export default function Professionals() {
   const [params] = useSearchParams();

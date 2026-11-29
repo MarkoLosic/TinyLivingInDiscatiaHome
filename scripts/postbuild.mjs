@@ -28,7 +28,8 @@ for (const file of await fs.readdir(postDir)) {
 }
 posts.sort((a, b) => b.date.localeCompare(a.date));
 
-const pages = ["/", "/blog", "/nasa-kuca", "/okolina", "/strucnjaci", "/galerija", "/o-meni", "/kontakt"];
+// Dodaj "/strucnjaci" nazad u listu kad se unesu stvarni kontakti u app/content/professionals.ts.
+const pages = ["/", "/blog", "/nasa-kuca", "/okolina", "/galerija", "/o-meni", "/kontakt"];
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
   ...pages.map((p) => ({ loc: SITE_URL + (p === "/" ? "/" : p), lastmod: p === "/" || p === "/blog" ? posts[0]?.updated ?? today : today })),

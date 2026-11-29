@@ -7,18 +7,18 @@ export const site = {
   // Set to false once your own photos, posts and house details are in place.
   placeholderContent: false,
   // Production URL without a trailing slash. Used for canonical links, Open Graph, sitemap and RSS.
-  url: "https://discatia.ba",
+  url: "https://tiny-living-in-discatia-home.vercel.app",
   author: "Discatia",
   email: "zdravo@discatia.ba",
-  social: [
-    { label: "Instagram", href: "https://instagram.com/" },
-    { label: "Facebook", href: "https://facebook.com/" },
-  ],
+  // Dodaj prave linkove kad profili budu spremni, npr.:
+  // { label: "Instagram", href: "https://instagram.com/tvoj_profil" },
+  social: [] as { label: string; href: string }[],
   nav: [
     { to: "/blog", label: "Zapisi" },
     { to: "/nasa-kuca", label: "Kuća" },
     { to: "/okolina", label: "Okolina" },
-    { to: "/strucnjaci", label: "Stručnjaci" },
+    // Otkomentariši kad u app/content/professionals.ts uneseš stvarne majstore:
+    // { to: "/strucnjaci", label: "Stručnjaci" },
     { to: "/galerija", label: "Galerija" },
     { to: "/o-meni", label: "O meni" },
     { to: "/kontakt", label: "Kontakt" },
