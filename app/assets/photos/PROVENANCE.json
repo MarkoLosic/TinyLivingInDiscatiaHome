@@ -1,0 +1,82 @@
+{
+  "kuca-naslovna": {
+    "source": "Provided by the site author for the home page hero",
+    "license": "Author's own",
+    "placeholder": false
+  },
+  "kuca-vecer": {
+    "source": "Author's own photo",
+    "license": "Author's own",
+    "placeholder": false
+  },
+  "terasa": {
+    "source": "Author's own photo",
+    "license": "Author's own",
+    "placeholder": false
+  },
+  "prozor-noc": {
+    "source": "Author's own photo",
+    "license": "Author's own",
+    "placeholder": false
+  },
+  "soba-prozor": {
+    "source": "Author's own photo",
+    "license": "Author's own",
+    "placeholder": false
+  },
+  "pogled-kroz-prozor": {
+    "source": "Author's own photo",
+    "license": "Author's own",
+    "placeholder": false
+  },
+  "livada-sunce": {
+    "source": "Author's own photo",
+    "license": "Author's own",
+    "placeholder": false
+  },
+  "panorama-ljeto": {
+    "source": "Author's own photo",
+    "license": "Author's own",
+    "placeholder": false
+  },
+  "orah-zalazak": {
+    "source": "Author's own photo",
+    "license": "Author's own",
+    "placeholder": false
+  },
+  "noc-zvijezde": {
+    "source": "Author's own photo",
+    "license": "Author's own",
+    "placeholder": false
+  },
+  "mjesec": {
+    "source": "Author's own photo",
+    "license": "Author's own",
+    "placeholder": false
+  },
+  "pauk": {
+    "source": "Author's own photo",
+    "license": "Author's own",
+    "placeholder": false
+  },
+  "auto-zalazak": {
+    "source": "Author's own photo",
+    "license": "Author's own",
+    "placeholder": false
+  },
+  "jutro-jabuka": {
+    "source": "Author's own photo",
+    "license": "Author's own",
+    "placeholder": false
+  },
+  "jutro-magla": {
+    "source": "Author's own photo",
+    "license": "Author's own",
+    "placeholder": false
+  },
+  "enterijer": {
+    "source": "Provided by the site author (rendered interior image)",
+    "license": "Author's own",
+    "placeholder": false
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-01T22:00:00Z",
+  "title": "Design System: Discatia",
+  "extensions": {
+    "colorMeta": {
+      "clay": { "role": "primary", "displayName": "Clay Terracotta", "canonical": "#bc6c25", "tonalRamp": ["#382515", "#613e1f", "#8d5625", "#c6732a", "#d7955b", "#deb591", "#e9d5c3", "#f7f2ed"] },
+      "clay-ink": { "role": "primary", "displayName": "Fired Clay Ink", "canonical": "#8f4a12", "tonalRamp": ["#3b2412", "#663c19", "#95531d", "#d26e1d", "#e19251", "#e4b38b", "#ecd4c0", "#f8f2ec"] },
+      "sage": { "role": "secondary", "displayName": "Soft Field Sage", "canonical": "#a3b18a", "tonalRamp": ["#282b21", "#434a36", "#5e694a", "#7e8f61", "#9eac86", "#bbc3ac", "#d8dcd1", "#f3f4f1"] },
+      "sage-2": { "role": "secondary", "displayName": "Pale Sage", "canonical": "#c4cdb0", "tonalRamp": ["#282c20", "#444b35", "#606b48", "#82925e", "#a1ae84", "#bcc4ab", "#d9ddd0", "#f3f4f1"] },
+      "wood": { "role": "tertiary", "displayName": "Dry Wood", "canonical": "#dda15e", "tonalRamp": ["#372715", "#604220", "#8c5c27", "#c47c2c", "#d59c5d", "#ddba92", "#e9d7c4", "#f7f3ed"] },
+      "cream": { "role": "neutral", "displayName": "Notebook Cream", "canonical": "#fefae0", "tonalRamp": ["#3f380e", "#6e6211", "#a28e11", "#e5c80b", "#f0d942", "#eddf82", "#f1eabc", "#f9f7eb"] },
+      "cream-2": { "role": "neutral", "displayName": "Aged Cream", "canonical": "#f5efcf", "tonalRamp": ["#373215", "#60561f", "#8c7c27", "#c4ac2b", "#d6c35c", "#ddd192", "#e9e3c4", "#f7f6ed"] },
+      "paper": { "role": "neutral", "displayName": "Drafting Paper", "canonical": "#fffdf2", "tonalRamp": ["#40380c", "#71620e", "#a68f0c", "#ecc903", "#f6d93c", "#f1df7e", "#f3eaba", "#faf8eb"] },
+      "moss": { "role": "neutral", "displayName": "Deep Moss", "canonical": "#283618", "tonalRamp": ["#27301c", "#41532d", "#5b773c", "#7ba54b", "#9bbd75", "#b9cea2", "#d7e1cb", "#f2f5ef"] },
+      "moss-2": { "role": "neutral", "displayName": "Moss Shadow", "canonical": "#3f4b2f", "tonalRamp": ["#272c20", "#414b34", "#5c6b48", "#7c935d", "#9cae84", "#b9c5aa", "#d7ddd0", "#f2f4f1"] },
+      "ink-muted": { "role": "neutral", "displayName": "Lichen Grey", "canonical": "#586047", "tonalRamp": ["#282a22", "#424738", "#5d654e", "#7e8966", "#9ea78b", "#bbc0af", "#d8dad2", "#f3f3f1"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "rgb(40 54 24 / 0.16)" },
+      "hairline-strong": { "role": "neutral", "displayName": "Hairline Strong", "canonical": "rgb(40 54 24 / 0.32)" },
+      "error": { "role": "neutral", "displayName": "Rust Error", "canonical": "#9b2c1a", "tonalRamp": ["#391914", "#63261d", "#903222", "#cb3c25", "#db6957", "#e09a8f", "#eac8c2", "#f8eeed"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page titles; post titles and hero H1 use the same family at up to 4.4rem." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles." },
+      "title": { "displayName": "Title", "purpose": "Ledger post titles, prose H2, related titles, FAQ summaries." },
+      "body": { "displayName": "Body", "purpose": "Interface copy and leads." },
+      "prose": { "displayName": "Prose", "purpose": "Article text in a 68ch column." },
+      "label": { "displayName": "Label", "purpose": "Meta lines, dimension labels, dates, distances, legends; tabular numerals." }
+    },
+    "shadows": [
+      { "name": "slab-lift", "value": "0 24px 48px -28px rgb(40 54 24 / 0.45)", "purpose": "The hero slab where it overlaps the photograph." },
+      { "name": "banner-float", "value": "0 18px 40px -16px rgb(40 54 24 / 0.6)", "purpose": "The fixed consent banner." },
+      { "name": "focus-halo", "value": "0 0 0 3px rgb(188 108 37 / 0.22)", "purpose": "Focused inputs, with a clay-ink border." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All drawn and sliding motion: dimension lines, nav underline, slab rise, image zoom." },
+      { "name": "dim-draw", "value": "transform 1100ms ease-out; label opacity 500ms after 500ms", "purpose": "Dimension lines draw outward on reveal." },
+      { "name": "slab-rise", "value": "translateY(32px) to 0, 900ms, 120ms delay", "purpose": "Hero slab entrance." },
+      { "name": "distance-stagger", "value": "1000ms per bar, 80ms stagger", "purpose": "Surroundings distance bars." },
+      { "name": "state", "value": "180-200ms ease", "purpose": "Colour and border state changes." },
+      { "name": "reduced-motion", "value": "all animations and transitions 1ms", "purpose": "prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "wide", "value": "1400px" },
+      { "name": "stack", "value": "900px" },
+      { "name": "nav", "value": "860px" },
+      { "name": "phone", "value": "700px" },
+      { "name": "small", "value": "520px" },
+      { "name": "tiny", "value": "480px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid moss button for form submits and the closing call to action.",
+      "html": "<button class=\"ds-button\">Pošalji poruku</button>",
+      "css": ".ds-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 14px 28px; border: 1.5px solid var(--moss, #283618); border-radius: 3px; background: var(--moss, #283618); color: var(--cream, #fefae0); font-family: \"Bricolage Grotesque Variable\", \"Bricolage Grotesque\", system-ui, sans-serif; font-size: 1.0625rem; font-weight: 600; cursor: pointer; transition: background 200ms ease, border-color 200ms ease; } .ds-button:hover { background: var(--clay-ink, #8f4a12); border-color: var(--clay-ink, #8f4a12); } .ds-button:focus-visible { outline: 2px solid var(--clay-ink, #8f4a12); outline-offset: 3px; }"
+    },
+    {
+      "name": "Arrow Link",
+      "kind": "button",
+      "refersTo": "arrow-link",
+      "description": "Default in-text call to action; the arrow slides on hover.",
+      "html": "<a class=\"ds-arrow-link\" href=\"#\">Čitaj dalje <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-arrow-link { display: inline-flex; align-items: center; gap: 8px; font-family: \"Public Sans Variable\", \"Public Sans\", system-ui, sans-serif; font-weight: 600; color: var(--clay-ink, #8f4a12); text-decoration: none; transition: color 180ms ease; } .ds-arrow-link svg { transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-arrow-link:hover { color: var(--moss, #283618); } .ds-arrow-link:hover svg { transform: translateX(4px); } .ds-arrow-link:focus-visible { outline: 2px solid var(--clay-ink, #8f4a12); outline-offset: 3px; }"
+    },
+    {
+      "name": "Category Filter",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Hairline chip for blog and gallery filters; the current one fills moss.",
+      "html": "<div class=\"ds-filters\"><a class=\"ds-chip\" aria-current=\"page\" href=\"#\">Sve</a><a class=\"ds-chip\" href=\"#\">Kuća</a><a class=\"ds-chip\" href=\"#\">Okolina</a></div>",
+      "css": ".ds-filters { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid rgb(40 54 24 / 0.32); border-radius: 3px; color: var(--moss, #283618); font-family: \"Public Sans Variable\", \"Public Sans\", system-ui, sans-serif; font-size: 0.9375rem; font-weight: 550; text-decoration: none; transition: background 180ms ease, border-color 180ms ease; } .ds-chip:hover { border-color: var(--moss, #283618); } .ds-chip[aria-current=\"page\"] { background: var(--moss, #283618); border-color: var(--moss, #283618); color: var(--cream, #fefae0); } .ds-chip:focus-visible { outline: 2px solid var(--clay-ink, #8f4a12); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Paper-filled input with a label above and a clay focus halo.",
+      "html": "<label class=\"ds-field\"><span>Ime</span><input class=\"ds-input\" placeholder=\"Vaše ime\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; font-family: \"Public Sans Variable\", \"Public Sans\", system-ui, sans-serif; color: var(--moss, #283618); } .ds-field span { font-weight: 600; } .ds-input { min-height: 52px; padding: 13px 16px; border: 1.5px solid rgb(40 54 24 / 0.32); border-radius: 3px; background: var(--paper, #fffdf2); color: var(--moss, #283618); font: inherit; transition: border-color 180ms ease, box-shadow 180ms ease; } .ds-input:hover { border-color: var(--moss-2, #3f4b2f); } .ds-input:focus { outline: none; border-color: var(--clay-ink, #8f4a12); box-shadow: 0 0 0 3px rgb(188 108 37 / 0.22); }"
+    },
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Solid cream sticky masthead, wordmark left, nav right, terracotta underline draws in on hover and active.",
+      "html": "<header class=\"ds-masthead\"><a class=\"ds-wordmark\" href=\"#\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 32 32\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 15.5L16 6l11 9.5V25H5z\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M13 25v-6h6v6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M3 29h26M3 27.5v3M29 27.5v3\" stroke=\"#bc6c25\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></svg>Discatia</a><nav><a class=\"ds-nav-link is-active\" href=\"#\">Zapisi</a><a class=\"ds-nav-link\" href=\"#\">Kuća</a><a class=\"ds-nav-link\" href=\"#\">Okolina</a><a class=\"ds-nav-link\" href=\"#\">Galerija</a></nav></header>",
+      "css": ".ds-masthead { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; padding: 0 24px; background: var(--cream, #fefae0); border-bottom: 1px solid rgb(40 54 24 / 0.16); } .ds-masthead nav { display: flex; gap: 28px; } .ds-wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--moss, #283618); text-decoration: none; font-family: \"Bricolage Grotesque Variable\", \"Bricolage Grotesque\", system-ui, sans-serif; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.03em; } .ds-nav-link { padding: 10px 0; color: var(--moss, #283618); font-family: \"Public Sans Variable\", \"Public Sans\", system-ui, sans-serif; font-weight: 500; font-size: 0.975rem; text-decoration: none; background: linear-gradient(#bc6c25, #bc6c25) no-repeat left calc(100% - 4px) / 0 2px; transition: background-size 320ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-link:hover, .ds-nav-link.is-active { background-size: 100% 2px; } .ds-nav-link:focus-visible { outline: 2px solid var(--clay-ink, #8f4a12); outline-offset: 3px; }"
+    },
+    {
+      "name": "Dimension Line",
+      "kind": "custom",
+      "refersTo": "dim",
+      "description": "Signature section opener: a terracotta rule with end ticks and a real measurement.",
+      "html": "<div class=\"ds-dim\" role=\"img\" aria-label=\"4 zapisa\"><span class=\"ds-dim-line\"></span><span class=\"ds-dim-label\">4 zapisa</span><span class=\"ds-dim-line\"></span></div>",
+      "css": ".ds-dim { position: relative; display: flex; align-items: center; gap: 14px; max-width: 560px; padding-inline: 1px; color: var(--clay-ink, #8f4a12); font-family: \"Public Sans Variable\", \"Public Sans\", system-ui, sans-serif; } .ds-dim::before, .ds-dim::after { content: \"\"; position: absolute; top: 50%; width: 1px; height: 16px; margin-top: -8px; background: var(--clay, #bc6c25); } .ds-dim::before { left: 0; } .ds-dim::after { right: 0; } .ds-dim-line { flex: 1; height: 1px; background: var(--clay, #bc6c25); transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-dim-line:first-child { transform-origin: left; } .ds-dim-line:last-child { transform-origin: right; } .ds-dim:hover .ds-dim-line { transform: scaleX(0.96); } .ds-dim-label { font-size: 0.875rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }"
+    },
+    {
+      "name": "Ledger Row",
+      "kind": "card",
+      "refersTo": "ledger",
+      "description": "Post list row: date, title with meta below, thumbnail; hairline-ruled, whole row clickable.",
+      "html": "<ol class=\"ds-ledger\"><li class=\"ds-ledger-row\"><span class=\"ds-ledger-date\">8. jul 2026.</span><div><h3 class=\"ds-ledger-title\"><a href=\"#\">Vikend na Vrbasu</a></h3><p class=\"ds-meta\"><span>Okolina</span><span>1 min čitanja</span></p></div><div class=\"ds-ledger-thumb\"></div></li></ol>",
+      "css": ".ds-ledger { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgb(40 54 24 / 0.16); font-family: \"Public Sans Variable\", \"Public Sans\", system-ui, sans-serif; color: var(--moss, #283618); } .ds-ledger-row { position: relative; display: grid; grid-template-columns: 140px minmax(0, 1fr) 120px; gap: 16px 32px; padding-block: 28px; border-top: 1px solid rgb(40 54 24 / 0.16); } .ds-ledger-row:focus-within { outline: 2px solid var(--clay-ink, #8f4a12); outline-offset: 4px; } .ds-ledger-date { padding-top: 6px; font-size: 0.875rem; color: var(--ink-muted, #586047); font-variant-numeric: tabular-nums; } .ds-ledger-title { margin: 0 0 10px; font-family: \"Bricolage Grotesque Variable\", \"Bricolage Grotesque\", system-ui, sans-serif; font-size: 1.6rem; font-weight: 650; line-height: 1.08; letter-spacing: -0.02em; } .ds-ledger-title a { color: inherit; text-decoration: none; transition: color 180ms ease; } .ds-ledger-title a::after { content: \"\"; position: absolute; inset: 0; } .ds-ledger-title a:hover { color: var(--clay-ink, #8f4a12); } .ds-ledger-title a:focus-visible { outline: none; } .ds-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0; font-size: 0.875rem; color: var(--ink-muted, #586047); } .ds-meta > * + *::before { content: \"\"; display: inline-block; width: 14px; height: 1px; margin-right: 14px; vertical-align: middle; background: #bc6c25; } .ds-ledger-thumb { aspect-ratio: 4 / 3; border-radius: 3px; background: var(--sage, #a3b18a); }"
+    },
+    {
+      "name": "Hero Slab",
+      "kind": "card",
+      "refersTo": "hero-slab",
+      "description": "Sage slab overlapping the hero photograph's lower-right edge, holding the H1, one sentence and a link.",
+      "html": "<div class=\"ds-slab\"><h1>Život na 28 kvadrata, između šume i rijeke</h1><p>Bilješke iz male kuće nadomak Banja Luke.</p><a href=\"#\">Najnoviji zapis</a></div>",
+      "css": ".ds-slab { max-width: 640px; padding: 40px; background: var(--sage, #a3b18a); color: var(--moss, #283618); border-radius: 3px; box-shadow: 0 24px 48px -28px rgb(40 54 24 / 0.45); font-family: \"Public Sans Variable\", \"Public Sans\", system-ui, sans-serif; } .ds-slab h1 { margin: 0; font-family: \"Bricolage Grotesque Variable\", \"Bricolage Grotesque\", system-ui, sans-serif; font-size: 3rem; font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; } .ds-slab p { margin: 20px 0 28px; font-size: 1.125rem; line-height: 1.5; } .ds-slab a { color: var(--moss, #283618); font-weight: 600; } .ds-slab a:hover { color: var(--moss-2, #3f4b2f); } .ds-slab a:focus-visible { outline: 2px solid var(--clay-ink, #8f4a12); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Measured Field Notebook",
+    "overview": "The site is measured the way the house is. Every page reads like a sheet from an architect's field notebook: cream paper, moss ink, and thin terracotta dimension lines with end ticks that carry real numbers. Photographs of the house in its landscape do the emotional work; the frame stays quiet, ruled and exact so the writing and photos come first.\n\nDensity is calm and generous. Sections breathe on an 80-136px rhythm, soft-green fields own whole bands rather than sitting in cards, and lists are ruled ledgers instead of card grids. Depth is almost entirely tonal: cream ground, sage bands, a deep moss footer that closes every page. Corners are barely softened (3px), like trimmed paper.\n\nThe system refuses the cream-card lifestyle-blog grid (hero, three equal post cards, newsletter box). Posts are a dated ledger; the house is a drawn floor plan; distances are drawn as dimension bars.",
+    "keyCharacteristics": [
+      "Cream paper ground, moss ink, terracotta reserved for links, rules and the plan's highlight.",
+      "Architectural dimension lines as the signature section opener, always carrying a real measurement.",
+      "Sage fields that own full-width bands; moss footer closes every page.",
+      "Hairline-ruled ledgers and spec tables instead of card grids.",
+      "Near-square 3px corners everywhere; flat surfaces with tonal depth.",
+      "Slow, drawn-in motion (lines scale from their ends, the hero slab rises), fully disabled under reduced motion."
+    ],
+    "rules": [
+      { "name": "The Drafting Ink Rule", "body": "Terracotta (clay) draws lines; only its darkened form (clay-ink) carries text. A link or label in raw clay is a contrast defect.", "section": "colors" },
+      { "name": "The Field Owns the Band Rule", "body": "Sage is applied to whole full-width bands or a single deliberate slab/aside, never to a grid of small cards.", "section": "colors" },
+      { "name": "The Moss Closes Rule", "body": "Every page ends on the deep moss footer; moss is the only dark surface besides the consent banner and lightbox.", "section": "colors" },
+      { "name": "The Byline Below Rule", "body": "Meta lines (date, category, reading time) always sit below the heading they describe, joined by short terracotta rules instead of dots. Nothing small and uppercase sits above a heading: no eyebrows, no kickers.", "section": "typography" },
+      { "name": "The Tabular Measure Rule", "body": "Every number that measures something (dates, km, m², minutes) is set in tabular numerals.", "section": "typography" },
+      { "name": "The Measured Opener Rule", "body": "Every major section and page header opens with a dimension line carrying a real measurement: a count (4 zapisa, 15 fotografija), a length (8,0 m x 3,5 m), a distance range (0-25 km), an area (28 m²) or a reading time (2 min čitanja).", "section": "layout" },
+      { "name": "The No Equal Thirds Rule", "body": "Two-part layouts split asymmetrically (7/5, 5/7, 7/4); content collections are ledgers, mosaics or columns, not rows of equal cards.", "section": "layout" },
+      { "name": "The Rule-Not-Shadow Rule", "body": "Separate content with 1px hairline moss rules, not shadows or cards. A new shadow needs a surface that physically overlaps another.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do open every major section and page header with a dimension line that carries a real measurement (count, length, area, km, reading time).",
+      "Do put meta lines (date, category, reading time) below the heading, separated by 14px terracotta rules.",
+      "Do keep terracotta (clay) for lines and the plan highlight, and clay-ink for any terracotta-coloured text.",
+      "Do let sage own whole bands or one deliberate slab/aside.",
+      "Do end every page on the moss footer.",
+      "Do use the 4:5 hero crop below 700px and 21:9 above it.",
+      "Do switch the floor plan to short room names and larger text below 700px.",
+      "Do keep one corner radius (3px) and separate content with hairline rules.",
+      "Do honour reduced motion: all animation and transitions collapse to 1ms."
+    ],
+    "donts": [
+      "Don't place eyebrows or kickers (small labels) above headings; metadata belongs in the byline below.",
+      "Don't build rows of equal post cards, a newsletter box, or a hero-plus-three-cards grid.",
+      "Don't put a decorative dimension line with no number on it; the label must measure something.",
+      "Don't blur or tint the masthead; it is solid cream.",
+      "Don't set text in raw clay (#bc6c25) on cream; use clay-ink.",
+      "Don't add shadows to static content; only the overlapping hero slab and the floating consent banner are lifted.",
+      "Don't add booking, rental or pricing calls to action."
+    ]
+  }
+}
